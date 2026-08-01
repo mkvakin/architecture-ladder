@@ -79,7 +79,7 @@ Full method, including the counting rules and the gates: **[METHOD.md](METHOD.md
 
 ---
 
-## The case study
+## The case study in this repository
 
 A production messaging agent in healthcare, several years old, successful, and
 increasingly hard to change. Inbound requests flowed through a deterministic router: one
@@ -102,6 +102,42 @@ The 14-rung ladder built to test it, before committing to any migration, is in
 At the time of writing, the ladder is specified and not yet climbed. That is deliberate:
 the method's whole point is that the specification of the test comes before the result,
 including the conditions under which the idea would be abandoned.
+
+---
+
+## A second application, in another repository
+
+The method has been applied again, to a deliberately different kind of problem:
+**[robust-care-coordinator](https://github.com/mkvakin/robust-care-coordinator)** — a state
+machine that sequences long-running care programmes, proposed as a design document with no
+implementation and no incumbent.
+
+It is worth reading as a check on whether anything here generalizes, because four things
+differ:
+
+| | The case study here | The second one |
+|---|---|---|
+| The decision | Whether to **replace** a working system | Whether to **build** one that does not exist |
+| Why a toy is needed | The incumbent serves real people and must not be disturbed while a rival is evaluated | There is no incumbent. The toy **is** the design validation |
+| What the toy costs to run | A model call per message, a real channel, a real phone, a person typing | Almost nothing. **Sixteen of its seventeen rungs run offline**, with no channel, no person and no model |
+| What survives a pass | A design document; the toy's code is thrown away | The schema and the evaluator, which become the production migration |
+
+Two of those differences change the method rather than merely the subject.
+
+**The five numbers are not the same five.** [METHOD.md](METHOD.md) section 4 claims the exact
+measurements will vary by domain, provided the separation between capability cost and control
+cost survives. The second case study is the first real test of that claim: control-paths
+against capability-surface is the right split for a request router and the wrong one for a
+state machine, so it measures two growth axes — the cost of a new programme, and the cost of a
+new kind of step — against two containment metrics — how far the condition vocabulary grew,
+and how many surprising rules correctness cost. The separation holds. The specific five do
+not carry over, and were not supposed to.
+
+**The overshoot is three rungs, not one.** Section 6 requires climbing one rung past the north
+star, into a capability the design was never drawn for. There, three real requests arrived
+from outside the design, and they vary different things, owned by different people, with
+different lifetimes — so they became three separate rungs, each able to fail without taking
+the others down.
 
 ---
 
